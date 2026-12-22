@@ -3,5 +3,7 @@ node_modules/
 .output/
 dist/
 .env
+.dev.vars
+.wrangler/
 data/app-store.local.json
 data/app-store.*.local.json

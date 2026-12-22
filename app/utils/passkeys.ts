@@ -18,7 +18,8 @@ export function resolveWebAuthnRequest(request: Request) {
   if (
     parsed.hostname !== "localhost" &&
     parsed.hostname !== "127.0.0.1" &&
-    !parsed.hostname.endsWith(".deno.net")
+    parsed.hostname !== "lazilycomputed.com" &&
+    !parsed.hostname.endsWith(".lazilycomputed.com")
   )
     return null;
   return { origin, rpID: parsed.hostname };

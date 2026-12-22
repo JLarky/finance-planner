@@ -2,16 +2,31 @@ import { createCookie } from "remix/cookie";
 import { session } from "remix/middleware/session";
 import { createCookieSessionStorage } from "remix/session-storage/cookie";
 
-const cookie = createCookie("__finance_planner_session", {
-  secrets: [process.env.SESSION_SECRET ?? "finance-planner-local-session-secret"],
-  httpOnly: true,
-  sameSite: "Lax",
-  secure: process.env.NODE_ENV === "production",
-  path: "/",
-});
+const LOCAL_DEV_SESSION_SECRET = "finance-planner-local-session-secret";
 const storage = createCookieSessionStorage();
+
+function sessionSecret(): string {
+  const secret = process.env.SESSION_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === "production")
+    throw new Error("SESSION_SECRET is required in production");
+  return LOCAL_DEV_SESSION_SECRET;
+}
+
+function sessionCookie() {
+  return createCookie("__finance_planner_session", {
+    secrets: [sessionSecret()],
+    httpOnly: true,
+    sameSite: "Lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+  });
+}
+
 export function authSession() {
-  return session(cookie, storage);
+  return ((context, next) => session(sessionCookie(), storage)(context, next)) as ReturnType<
+    typeof session
+  >;
 }
 export function devAuthEnabled(): boolean {
   return (
