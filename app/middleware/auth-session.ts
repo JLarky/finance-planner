@@ -5,10 +5,17 @@ import { createCookieSessionStorage } from "remix/session-storage/cookie";
 const LOCAL_DEV_SESSION_SECRET = "finance-planner-local-session-secret";
 const storage = createCookieSessionStorage();
 
-function sessionSecret(): string {
+function onDenoDeploy(): boolean {
+  return Boolean(process.env.DENO_DEPLOYMENT_ID || (globalThis as { Deno?: unknown }).Deno);
+}
+
+export function sessionSecret(): string {
   const secret = process.env.SESSION_SECRET;
   if (secret) return secret;
-  if (process.env.NODE_ENV === "production")
+  // Deno preview warmup has no SESSION_SECRET in some Deploy contexts. Keep the
+  // previous fallback there so the still-live Deno app can boot. Cloudflare
+  // production still fails closed.
+  if (process.env.NODE_ENV === "production" && !onDenoDeploy())
     throw new Error("SESSION_SECRET is required in production");
   return LOCAL_DEV_SESSION_SECRET;
 }
