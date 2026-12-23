@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "finance-planner-spike",
+  "account_id": "941e0e4462130fe155d0fa1575248dc0",
+  "compatibility_date": "2026-08-03",
+  "workers_dev": true,
+  "preview_urls": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "finance-planner-spike",
+      "database_id": "e1c187f0-7ea6-4f07-a0c5-80bd9ca88e7a",
+    },
+  ],
+  "routes": [
+    {
+      "pattern": "finances.lazilycomputed.com",
+      "custom_domain": true,
+    },
+  ],
+}

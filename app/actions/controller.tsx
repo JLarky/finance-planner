@@ -42,7 +42,7 @@ export default createController(routes, {
         const kv = await openKv();
         if (kv) {
           await kv.get(kvKey("health"));
-          return healthResponse({ ok: true, storage: "deno-kv", namespace: KV_NAMESPACE });
+          return healthResponse({ ok: true, storage: "kv", namespace: KV_NAMESPACE });
         }
         await readLocal();
         return healthResponse({ ok: true, storage: "local-json" });

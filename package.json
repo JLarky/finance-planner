@@ -15,7 +15,8 @@
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",
     "@simplewebauthn/server": "^13.3.2",
-    "remix": "^3.0.0-beta.5"
+    "remix": "^3.0.0-beta.5",
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
     "@jlarky/gha-ts": "npm:@jsr/jlarky__gha-ts@^0.2.2",
@@ -25,6 +26,7 @@
     "vite": "catalog:",
     "vite-plugin-remix3": "latest",
     "vite-plus": "catalog:",
+    "wrangler": "4.176.0",
     "yaml": "^2.9.0"
   },
   "engines": {
