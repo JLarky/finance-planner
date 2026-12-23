@@ -3,5 +3,13 @@
   "tasks": {
     "dev": "pnpm dev",
     "build": "pnpm build"
+  },
+  "deploy": {
+    "install": "pnpm install",
+    "build": "NITRO_PRESET=deno_deploy pnpm build",
+    "runtime": {
+      "type": "dynamic",
+      "entrypoint": ".output/server/index.ts"
+    }
   }
 }
