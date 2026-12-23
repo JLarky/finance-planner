@@ -25,7 +25,12 @@ const wf = workflow({
           run: 'for f in .github/workflows/*.main.ts; do node "$f"; done\ngit diff --exit-code .github/workflows/',
         },
         { run: "vp run check" },
+        { run: "vp run test" },
         { run: "vp run build" },
+        {
+          name: "Verify Cloudflare Workers build output",
+          run: 'grep -q \'"preset": "cloudflare-module"\' .output/nitro.json && test -f .output/server/index.mjs && test -f .output/server/wrangler.json',
+        },
       ],
     },
   },

@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "finance-planner-spike",
+  "account_id": "941e0e4462130fe155d0fa1575248dc0",
   "compatibility_date": "2026-08-03",
   "workers_dev": true,
   "preview_urls": true,
