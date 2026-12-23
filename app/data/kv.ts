@@ -11,7 +11,6 @@ export const KV_NAMESPACE = "finance-planner";
 export function kvKey(...parts: string[]): readonly string[] {
   return [KV_NAMESPACE, ...parts];
 }
-type DenoLike = { openKv(url?: string): Promise<Kv> };
 type D1Prepared = {
   bind(...values: unknown[]): D1Prepared;
   first<T>(): Promise<T | null>;
@@ -74,8 +73,6 @@ function cloudflareD1(): D1Like | null {
 }
 
 export async function openKv(): Promise<Kv | null> {
-  const deno = (globalThis as { Deno?: DenoLike }).Deno;
-  if (deno?.openKv) return deno.openKv(process.env.DENO_KV_URL);
   const db = cloudflareD1();
   return db ? d1Kv(db) : null;
 }
