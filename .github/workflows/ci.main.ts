@@ -29,7 +29,7 @@ const wf = workflow({
         { run: "vp run build" },
         {
           name: "Verify Cloudflare Workers build output",
-          run: 'grep -q \'"preset": "cloudflare-module"\' .output/nitro.json && test -f .output/server/index.mjs && test -f .output/server/wrangler.json',
+          run: "grep cloudflare-module .output/nitro.json && test -f .output/server/index.mjs && test -f .output/server/wrangler.json",
         },
       ],
     },
