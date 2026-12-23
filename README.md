@@ -45,7 +45,7 @@ During Node development, the local fallback is a JSON file rather than a real da
 
 GitHub Actions runs the same check, test, and Cloudflare build on pull requests. Pushes to `main` auto-deploy through Workers Builds connected to `JLarky/finance-planner`. The build command and deploy command are the ones configured in the Cloudflare dashboard.
 
-On Cloudflare, `app/data/kv.ts` uses the D1 binding.
+On Cloudflare, `app/data/kv.ts` uses the D1 binding. Pull request previews use the separate D1 database `finance-planner-preview` and do not attach the production custom domain.
 
 Passkeys are bound to the exact hostname, so register and sign in from the same deployed hostname.
 Session cookies are host-only and also bind their signed user session to the exact hostname that

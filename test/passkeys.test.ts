@@ -14,11 +14,24 @@ void test("passkey origins allow localhost and lazilycomputed hosts", () => {
       rpID: "finances.lazilycomputed.com",
     },
   );
+  assert.deepEqual(
+    resolveWebAuthnRequest(
+      new Request("https://remove-deno-finance-planner-spike.jlarky.workers.dev/login"),
+    ),
+    {
+      origin: "https://remove-deno-finance-planner-spike.jlarky.workers.dev",
+      rpID: "remove-deno-finance-planner-spike.jlarky.workers.dev",
+    },
+  );
 });
 
 void test("passkey origins reject workers.dev, the old Deno host, and unrelated hosts", () => {
   assert.equal(
     resolveWebAuthnRequest(new Request("https://finance-planner-spike.jlarky.workers.dev/login")),
+    null,
+  );
+  assert.equal(
+    resolveWebAuthnRequest(new Request("https://other-worker.jlarky.workers.dev/login")),
     null,
   );
   assert.equal(

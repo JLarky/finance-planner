@@ -19,10 +19,16 @@ export function resolveWebAuthnRequest(request: Request) {
     parsed.hostname !== "localhost" &&
     parsed.hostname !== "127.0.0.1" &&
     parsed.hostname !== "lazilycomputed.com" &&
-    !parsed.hostname.endsWith(".lazilycomputed.com")
+    !parsed.hostname.endsWith(".lazilycomputed.com") &&
+    !isPreviewHostname(parsed.hostname)
   )
     return null;
   return { origin, rpID: parsed.hostname };
+}
+function isPreviewHostname(hostname: string) {
+  // Preview and deployment URLs are `<name>-finance-planner-spike.jlarky.workers.dev`.
+  // The production workers.dev host has no leading name and stays blocked.
+  return hostname.endsWith("-finance-planner-spike.jlarky.workers.dev");
 }
 export async function registrationOptions(userId: string, rpID: string) {
   return generateRegistrationOptions({

@@ -18,4 +18,13 @@
       "custom_domain": true,
     },
   ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "finance-planner-preview",
+        "database_id": "4fa367d7-3982-44ef-8f67-09dc7034ff68",
+      },
+    ],
+  },
 }
