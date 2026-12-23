@@ -43,7 +43,7 @@ During Node development, the local fallback is a JSON file rather than a real da
 3. Set the Worker secret `SESSION_SECRET`.
 4. Deploy with `pnpm exec wrangler deploy`.
 
-GitHub Actions runs the same check, test, and Cloudflare build on pull requests. Pushes to `main` deploy through [`.github/workflows/deploy.generated.yml`](./.github/workflows/deploy.generated.yml) when `CLOUDFLARE_API_TOKEN` is set as a repository secret. If that secret is missing, the deploy job skips the Cloudflare upload instead of failing.
+GitHub Actions runs the same check, test, and Cloudflare build on pull requests. Pushes to `main` auto-deploy through Workers Builds connected to `JLarky/finance-planner`. The build command and deploy command are the ones configured in the Cloudflare dashboard.
 
 On Cloudflare, `app/data/kv.ts` uses the D1 binding. The current Deno Deploy app stays available at `https://finance-planner.jlarky.deno.net` until it is retired. Deno Deploy builds select the `deno_deploy` preset automatically. Local Deno builds can use `NITRO_PRESET=deno_deploy pnpm build`. Deno KV still works when `Deno.openKv()` is available. Set `DENO_KV_URL` only when using a specific remote KV database during development.
 
