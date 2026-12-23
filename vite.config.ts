@@ -5,13 +5,6 @@ import { remix } from "vite-plugin-remix3";
 
 const require = createRequire(import.meta.url);
 
-function nitroPreset() {
-  if (process.env.NITRO_PRESET) return process.env.NITRO_PRESET;
-  // Deno Deploy sets DENO_DEPLOY=true during GitHub builds and does not set NITRO_PRESET.
-  if (process.env.DENO_DEPLOY === "true") return "deno_deploy";
-  return "cloudflare_module";
-}
-
 export default defineConfig({
   resolve: {
     alias: {
@@ -29,7 +22,7 @@ export default defineConfig({
   },
   plugins: [
     nitro({
-      preset: nitroPreset(),
+      defaultPreset: "cloudflare_module",
       compatibilityDate: "2026-08-03",
     }),
     remix(),
