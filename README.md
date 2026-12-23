@@ -6,7 +6,7 @@ Private investment planning app, built from the same small Remix/Vite foundation
 
 - Remix 3 with Vite and Nitro SSR
 - Passkey authentication via SimpleWebAuthn
-- Cloudflare D1 on the new production host, with the existing Deno Deploy app still buildable
+- Cloudflare D1 in production
 - Local JSON fallback during Node development
 
 ## V1 planner features
@@ -34,7 +34,7 @@ Open the URL printed by `boo peek finance-planner-dev` (currently [http://localh
 
 See [`local-dev.md`](./local-dev.md) for the isolated `boo` workflow, local auth shortcut, agent-browser testing, and per-server data setup.
 
-During Node development, the local fallback is a JSON file rather than a real database. By default it is `data/app-store.local.json`, relative to the worktree, and is ignored by git. Set `FINANCE_PLANNER_DATA_PATH` to a unique path when running more than one server from the same worktree; each server should use a different file. When `Deno.openKv()` is available, the KV database selected by `DENO_KV_URL` is used instead. Finance Planner stores all managed KV records below the `finance-planner` key namespace so it can share a production database with other applications without colliding with their records.
+During Node development, the local fallback is a JSON file rather than a real database. By default it is `data/app-store.local.json`, relative to the worktree, and is ignored by git. Set `FINANCE_PLANNER_DATA_PATH` to a unique path when running more than one server from the same worktree; each server should use a different file. Finance Planner stores all managed KV records below the `finance-planner` key namespace so it can share a production database with other applications without colliding with their records.
 
 ## Cloudflare Workers
 
@@ -45,7 +45,7 @@ During Node development, the local fallback is a JSON file rather than a real da
 
 GitHub Actions runs the same check, test, and Cloudflare build on pull requests. Pushes to `main` auto-deploy through Workers Builds connected to `JLarky/finance-planner`. The build command and deploy command are the ones configured in the Cloudflare dashboard.
 
-On Cloudflare, `app/data/kv.ts` uses the D1 binding. The current Deno Deploy app stays available at `https://finance-planner.jlarky.deno.net` until it is retired. Deno Deploy builds select the `deno_deploy` preset automatically. Local Deno builds can use `NITRO_PRESET=deno_deploy pnpm build`. Deno KV still works when `Deno.openKv()` is available. Set `DENO_KV_URL` only when using a specific remote KV database during development.
+On Cloudflare, `app/data/kv.ts` uses the D1 binding.
 
 Passkeys are bound to the exact hostname, so register and sign in from the same deployed hostname.
 Session cookies are host-only and also bind their signed user session to the exact hostname that

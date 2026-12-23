@@ -23,7 +23,7 @@ printed by `boo peek` and keep the existing app on 5471 untouched.
 
 `DEV_AUTH_BYPASS=1` enables the local-only `/dev-login` flow. Open the app,
 visit `/login`, and choose **Use local dev account**. This is disabled in
-production and on Deno Deploy.
+production.
 
 ## Data isolation
 
@@ -36,9 +36,7 @@ data. The files are ignored by git.
 
 The isolation is file-based, not provided by the port itself: two servers that
 omit `FINANCE_PLANNER_DATA_PATH` from the same worktree would share the
-default file. Deno Deploy does not use these files; it uses the Deno KV store
-selected by `DENO_KV_URL`. The live Deno app remains
-`https://finance-planner.jlarky.deno.net` until that deploy is retired.
+default file. Cloudflare uses the D1 binding instead of these files.
 
 ## Browser testing
 
