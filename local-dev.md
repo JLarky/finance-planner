@@ -37,7 +37,8 @@ data. The files are ignored by git.
 The isolation is file-based, not provided by the port itself: two servers that
 omit `FINANCE_PLANNER_DATA_PATH` from the same worktree would share the
 default file. Deno Deploy does not use these files; it uses the Deno KV store
-selected by `DENO_KV_URL`.
+selected by `DENO_KV_URL`. The live Deno app remains
+`https://finance-planner.jlarky.deno.net` until that deploy is retired.
 
 ## Browser testing
 

@@ -20,5 +20,12 @@ export default defineConfig({
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
   },
-  plugins: [nitro({ preset: "cloudflare_module", compatibilityDate: "2026-08-03" }), remix()],
+  plugins: [
+    nitro({
+      // Deno Deploy still builds with NITRO_PRESET=deno_deploy until that app is retired.
+      preset: process.env.NITRO_PRESET ?? "cloudflare_module",
+      compatibilityDate: "2026-08-03",
+    }),
+    remix(),
+  ],
 });

@@ -29,20 +29,12 @@ const wf = workflow({
         { run: "vp run test" },
         { run: "vp run build" },
         {
-          name: "Apply D1 schema",
-          run: "pnpm exec wrangler d1 execute DB --remote --file schema.sql --yes",
+          name: "Deploy to Cloudflare",
           env: {
             CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}",
             CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}",
           },
-        },
-        {
-          name: "Deploy Worker",
-          run: "pnpm exec wrangler deploy",
-          env: {
-            CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}",
-            CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}",
-          },
+          run: 'if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "CLOUDFLARE_API_TOKEN is not set; skipping Cloudflare deploy."; exit 0; fi\npnpm exec wrangler d1 execute DB --remote --file schema.sql --yes\npnpm exec wrangler deploy',
         },
       ],
     },

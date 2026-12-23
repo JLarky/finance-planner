@@ -6,7 +6,7 @@ Private investment planning app, built from the same small Remix/Vite foundation
 
 - Remix 3 with Vite and Nitro SSR
 - Passkey authentication via SimpleWebAuthn
-- Cloudflare D1 in production, with Deno KV still supported
+- Cloudflare D1 on the new production host, with the existing Deno Deploy app still buildable
 - Local JSON fallback during Node development
 
 ## V1 planner features
@@ -43,9 +43,9 @@ During Node development, the local fallback is a JSON file rather than a real da
 3. Set the Worker secret `SESSION_SECRET`.
 4. Deploy with `pnpm exec wrangler deploy`.
 
-GitHub Actions runs the same check, test, and Cloudflare build on pull requests. Pushes to `main` deploy through [`.github/workflows/deploy.generated.yml`](./.github/workflows/deploy.generated.yml) when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set as repository secrets.
+GitHub Actions runs the same check, test, and Cloudflare build on pull requests. Pushes to `main` deploy through [`.github/workflows/deploy.generated.yml`](./.github/workflows/deploy.generated.yml) when `CLOUDFLARE_API_TOKEN` is set as a repository secret. If that secret is missing, the deploy job skips the Cloudflare upload instead of failing.
 
-On Cloudflare, `app/data/kv.ts` uses the D1 binding. Deno KV still works when `Deno.openKv()` is available. Set `DENO_KV_URL` only when using a specific remote KV database during development.
+On Cloudflare, `app/data/kv.ts` uses the D1 binding. The current Deno Deploy app stays available at `https://finance-planner.jlarky.deno.net` until it is retired. Build that target with `NITRO_PRESET=deno_deploy pnpm build`. Deno KV still works when `Deno.openKv()` is available. Set `DENO_KV_URL` only when using a specific remote KV database during development.
 
 Passkeys are bound to the exact hostname, so register and sign in from the same deployed hostname.
 Session cookies are host-only and also bind their signed user session to the exact hostname that

@@ -18,6 +18,7 @@ export function resolveWebAuthnRequest(request: Request) {
   if (
     parsed.hostname !== "localhost" &&
     parsed.hostname !== "127.0.0.1" &&
+    parsed.hostname !== "finance-planner.jlarky.deno.net" &&
     parsed.hostname !== "lazilycomputed.com" &&
     !parsed.hostname.endsWith(".lazilycomputed.com")
   )
