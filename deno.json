@@ -1,12 +1,12 @@
 {
-  "nodeModulesDir": "none",
+  "nodeModulesDir": "auto",
   "tasks": {
     "dev": "pnpm dev",
     "build": "pnpm build"
   },
   "deploy": {
     "install": "pnpm install",
-    "build": "NITRO_PRESET=deno_deploy pnpm build",
+    "build": "NITRO_PRESET=deno_deploy pnpm build && printf '%s\\n' '{\"nodeModulesDir\":\"none\"}' > .output/server/deno.json",
     "runtime": {
       "type": "dynamic",
       "entrypoint": "./.output/server/index.ts"
