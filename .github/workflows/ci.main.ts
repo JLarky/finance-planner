@@ -31,6 +31,10 @@ const wf = workflow({
           name: "Verify Cloudflare Workers build output",
           run: "grep cloudflare-module .output/nitro.json && test -f .output/server/index.mjs && test -f .output/server/wrangler.json",
         },
+        {
+          name: "Verify Deno Deploy build output",
+          run: "NITRO_PRESET=deno_deploy vp run build && grep deno-deploy .output/nitro.json && test -f .output/server/index.ts",
+        },
       ],
     },
   },

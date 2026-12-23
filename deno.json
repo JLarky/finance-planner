@@ -9,7 +9,7 @@
     "build": "NITRO_PRESET=deno_deploy pnpm build",
     "runtime": {
       "type": "dynamic",
-      "entrypoint": ".output/server/index.ts"
+      "entrypoint": "./.output/server/index.ts"
     }
   }
 }
