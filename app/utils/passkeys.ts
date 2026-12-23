@@ -26,9 +26,14 @@ export function resolveWebAuthnRequest(request: Request) {
   return { origin, rpID: parsed.hostname };
 }
 function isPreviewHostname(hostname: string) {
-  // Preview and deployment URLs are `<name>-finance-planner-spike.jlarky.workers.dev`.
+  // Preview and deployment URLs are `<name>-finance-planner.jlarky.workers.dev`.
+  // Keep the previous spike suffix until Workers Builds is reconnected to the
+  // renamed Worker, so existing preview hosts can still complete passkey login.
   // The production workers.dev host has no leading name and stays blocked.
-  return hostname.endsWith("-finance-planner-spike.jlarky.workers.dev");
+  return (
+    hostname.endsWith("-finance-planner.jlarky.workers.dev") ||
+    hostname.endsWith("-finance-planner-spike.jlarky.workers.dev")
+  );
 }
 export async function registrationOptions(userId: string, rpID: string) {
   return generateRegistrationOptions({

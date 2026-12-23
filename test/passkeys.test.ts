@@ -16,6 +16,15 @@ void test("passkey origins allow localhost and lazilycomputed hosts", () => {
   );
   assert.deepEqual(
     resolveWebAuthnRequest(
+      new Request("https://rename-production-finance-planner.jlarky.workers.dev/login"),
+    ),
+    {
+      origin: "https://rename-production-finance-planner.jlarky.workers.dev",
+      rpID: "rename-production-finance-planner.jlarky.workers.dev",
+    },
+  );
+  assert.deepEqual(
+    resolveWebAuthnRequest(
       new Request("https://remove-deno-finance-planner-spike.jlarky.workers.dev/login"),
     ),
     {
@@ -27,7 +36,7 @@ void test("passkey origins allow localhost and lazilycomputed hosts", () => {
 
 void test("passkey origins reject workers.dev, the old Deno host, and unrelated hosts", () => {
   assert.equal(
-    resolveWebAuthnRequest(new Request("https://finance-planner-spike.jlarky.workers.dev/login")),
+    resolveWebAuthnRequest(new Request("https://finance-planner.jlarky.workers.dev/login")),
     null,
   );
   assert.equal(

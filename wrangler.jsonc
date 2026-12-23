@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "finance-planner-spike",
+  "name": "finance-planner",
   "account_id": "941e0e4462130fe155d0fa1575248dc0",
   "compatibility_date": "2026-08-03",
   "workers_dev": true,
@@ -8,8 +8,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "finance-planner-spike",
-      "database_id": "e1c187f0-7ea6-4f07-a0c5-80bd9ca88e7a",
+      "database_name": "finance-planner",
+      "database_id": "5b0c9b67-eea9-412f-b0c3-7a9a323b90df",
     },
   ],
   "routes": [
