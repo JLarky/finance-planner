@@ -26,7 +26,7 @@
     "vite": "catalog:",
     "vite-plugin-remix3": "latest",
     "vite-plus": "catalog:",
-    "wrangler": "^4.177.0",
+    "wrangler": "4.176.0",
     "yaml": "^2.9.0"
   },
   "engines": {
